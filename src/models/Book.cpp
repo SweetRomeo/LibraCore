@@ -4,7 +4,6 @@
 
 #include <utility>
 #include <stdexcept>
-
 #include "../../include/models/Book.h"
 
 Book::Book(int id, std::string title, std::string author, std::string isbn, const BookStatus& status) : m_id(id), m_title(std::move(title)), m_author(std::move(author)), m_isbn(std::move(isbn)), m_status(status)

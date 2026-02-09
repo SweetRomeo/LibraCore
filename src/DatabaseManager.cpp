@@ -6,7 +6,7 @@
 #include <iostream>
 
 DatabaseManager::DatabaseManager(const std::string &dbPath) {
-    openConnection(dbPath);
+    (void)openConnection(dbPath);
 }
 
 DatabaseManager::~DatabaseManager() {
@@ -58,24 +58,24 @@ bool DatabaseManager::addUser(const User &user) const {
     }
 
     sqlite3_bind_int(stmt, 1, user.getId());
-    sqlite3_bind_text(stmt, 2, user.getName().c_str(), -1, SQLITE_STATIC);
-    sqlite3_bind_text(stmt, 3, user.getEmail().c_str(), -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 2, user.getName().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 3, user.getEmail().c_str(), -1, SQLITE_TRANSIENT);
     const bool result = sqlite3_step(stmt) == SQLITE_DONE;
     sqlite3_finalize(stmt);
     return result;
 }
 
 bool DatabaseManager::addBook(const Book &book) const {
-    const std::string sql = "INSERT INTO BOOKS (TITLE, AUTHOR, ISBN, IS_AVAILABLE) VALUES (?, ?, ?, ?);";
+    const std::string sql = "INSERT INTO BOOKS (TITLE, AUTHOR, ISBN, STATUS) VALUES (?, ?, ?, ?);";
     sqlite3_stmt* stmt;
 
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
         return false;
     }
 
-    sqlite3_bind_text(stmt, 1, book.getTitle().c_str(), -1, SQLITE_STATIC);
-    sqlite3_bind_text(stmt, 2, book.getAuthor().c_str(), -1, SQLITE_STATIC);
-    sqlite3_bind_text(stmt, 3, book.getIsbn().c_str(), -1, SQLITE_STATIC);
+    sqlite3_bind_text(stmt, 1, book.getTitle().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 2, book.getAuthor().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 3, book.getIsbn().c_str(), -1, SQLITE_TRANSIENT);
     sqlite3_bind_int(stmt, 4, static_cast<int>(book.getStatus()));
 
     const auto result = sqlite3_step(stmt) == SQLITE_DONE;

@@ -16,7 +16,6 @@ class DatabaseManager {
 public:
     explicit DatabaseManager(const std::string& dbPath);
     ~DatabaseManager();
-
     [[nodiscard]]bool openConnection(const std::string& dbPath);
     void closeConnection();
     bool executeQuery(const std::string& query);
@@ -26,7 +25,7 @@ public:
     [[nodiscard]] bool deleteBookById(int bookId) const;
     [[nodiscard]] bool deleteUserById(int userId) const;
     [[nodiscard]] bool updateBookStatus(int bookId, BookStatus& newStatus) const;
-    std::vector<Book> getAllBooks() const;
+    [[nodiscard]] std::vector<Book> getAllBooks() const;
 };
 
 #endif //LIBRACORE_DATABASEMANAGER_H
