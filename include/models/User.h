@@ -4,7 +4,6 @@
 
 #ifndef LIBRACORE_USER_H
 #define LIBRACORE_USER_H
-#include "../../include/DatabaseManager.h"
 #include <string>
 
 class User {
@@ -13,7 +12,7 @@ class User {
     std::string m_email;
 public:
     User(int userId, std::string name, std::string email);
-    ~User();
+    ~User() = default;
     void setId(int userId);
     [[nodiscard]]int getId()const;
     void setName(std::string name);
